@@ -1,13 +1,10 @@
-FROM python:3.12-slim
+FROM python:3.12-slim as firstb
 WORKDIR /app
 COPY requirements.txt
 RUN pip install requirements.txt
 COPY . .
 
-FROM python:3.12-slim
-WORKDIR /app
-COPY requirements.txt
+FROM firstb as finalb
 RUN pip install requirements.txt
 COPY . .
-EXPOSE 2000
-CMD app.py
+CMD ["pip","app.py"]
